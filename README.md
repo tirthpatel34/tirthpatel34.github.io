@@ -6,23 +6,23 @@ A plain HTML/CSS/JS academic site. There's no build step and no Jekyll, so it ru
 
 | File | What it is |
 |---|---|
-| `index.html` | All the content: about, news, education, research, projects, publications, contact |
+| `index.html` | All the content: about, education, research, projects, experience, coursework |
 | `assets/css/style.css` | Styles, font pairings (`data-font`) and color palettes (`data-palette`) |
 | `assets/js/main.js` | Dark mode, theme lab, mobile menu, active nav link |
 | `assets/img/profile.svg` | Placeholder photo. Replace it with `profile.jpg` and update the `<img src>` |
-| `assets/cv.pdf` | Add your CV here. The nav and hero both link to it |
+| `assets/cv.pdf` | Optional. Add a PDF CV here and link it if you want one |
 
 Search `index.html` for `Your Name`, `TODO` and `#"` to find every placeholder.
 
 ## Trying fonts and colors
 
-Click the round **Aa** button in the bottom-right corner to switch between:
+Click the **Fonts** button in the bottom-right corner to switch between:
 
-- **Fonts:** Classic (Garamond + Source Sans), Modern (Inter), Editorial (Fraunces + Lora), Technical (IBM Plex Mono + Sans), Grotesk (Space Grotesk)
-- **Palettes:** Ink, Crimson, Forest, Plum, Sand, Mono. Each one has a dark version (◐ button in the nav).
+- **Fonts:** Source Serif (default), Helvetica, Lato, Crimson, PT Serif
+- **Blues:** Classic (default), Navy, Bright. The background is white; the ◐ button in the nav turns on a dark version.
 
 Once you've picked one:
-1. Set it on the `<html>` tag, e.g. `<html lang="en" data-palette="forest" data-font="editorial">`
+1. Set it on the `<html>` tag, e.g. `<html lang="en" data-palette="navy" data-font="lato">`
 2. Delete the `<aside class="theme-lab">` block at the bottom of `index.html`
 
 To add your own palette, copy one of the `[data-palette="..."]` lines in `style.css` (light and dark) and change the hex values.

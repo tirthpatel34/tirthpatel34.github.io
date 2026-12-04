@@ -1,45 +1,40 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="ink" data-font="classic">
+<html lang="en" data-palette="blue" data-font="source">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- TODO: replace with your name -->
-  <title>Your Name · Personal Website</title>
-  <meta name="description" content="Personal academic website: education, research, projects and publications." />
+  <!-- TODO: replace "Your Name" everywhere with your name -->
+  <title>Your Name</title>
+  <meta name="description" content="Mathematics, Economics & Data Science at UW–Madison. Research in sparse-view CT reconstruction and computational economics." />
 
-  <!-- Fonts used by the theme switcher (you can delete the ones you don't pick later) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Lato:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Libre+Franklin:wght@400;600&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/css/style.css" />
   <script>
-    // Apply saved theme before paint so there is no flash
     try {
-      const s = JSON.parse(localStorage.getItem("site-theme") || "{}");
+      const s = JSON.parse(localStorage.getItem("site-theme-v2") || "{}");
       const r = document.documentElement;
       if (s.palette) r.dataset.palette = s.palette;
       if (s.font) r.dataset.font = s.font;
       if (s.mode) r.dataset.mode = s.mode;
-      else if (matchMedia("(prefers-color-scheme: dark)").matches) r.dataset.mode = "dark";
     } catch (e) {}
   </script>
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
 
-  <!-- ================= NAV ================= -->
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#top">Your Name</a>
-      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">Menu</button>
       <nav class="links">
         <a href="#about">about</a>
-        <a href="#education">education</a>
         <a href="#research">research</a>
         <a href="#projects">projects</a>
-        <a href="#publications">publications</a>
-        <a href="assets/cv.pdf" target="_blank" rel="noopener">cv</a>
+        <a href="#experience">experience</a>
+        <a href="#coursework">coursework</a>
         <button class="icon-btn" id="mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
       </nav>
     </div>
@@ -49,181 +44,244 @@
     <!-- ================= ABOUT ================= -->
     <section id="about" class="hero">
       <div class="hero-text">
-        <p class="eyebrow">PhD Student · Your Department · Your University</p>
         <h1>Your Name</h1>
-        <p class="lead">
-          <!-- TODO: 2–4 sentences about you -->
-          I'm a researcher working on <strong>your research area</strong>. My interests lie at the
-          intersection of <em>topic one</em>, <em>topic two</em>, and <em>topic three</em>.
-          Currently I'm advised by <a href="#">Advisor Name</a> at <a href="#">Your Lab</a>.
+        <p class="subtitle">Mathematics, Economics &amp; Data Science · University of Wisconsin–Madison</p>
+        <p>
+          I'm an undergraduate at UW–Madison studying mathematics, economics and data science.
+          My research is in <strong>computational imaging</strong>: with the Computational Imaging Group I work on
+          sparse-view CT, asking how few X-ray angles a scan needs (and which ones) so that patients get less radiation
+          and shorter scans without losing image quality.
         </p>
         <p>
-          Before this, I studied <em>your previous degree</em> at <em>previous school</em>.
-          Outside research I enjoy hobby one, hobby two, and hobby three.
+          I also lead a Sophomore Research Fellowship project in the Department of Economics, using NLP to measure
+          populist versus responsible governance, and I'm the founding backend engineer at
+          <a href="https://cortexadev.com" target="_blank" rel="noopener">Cortexa</a>, a memory observability platform for AI agents.
         </p>
-        <div class="socials">
-          <a href="mailto:you@example.edu" aria-label="Email">Email</a>
-          <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://scholar.google.com/" target="_blank" rel="noopener">Scholar</a>
-          <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="assets/cv.pdf" target="_blank" rel="noopener">CV</a>
-        </div>
+        <p class="contact-line">
+          <a href="mailto:you@example.edu">Email</a> ·
+          <a href="https://github.com/tirthpatel34" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="#experience">CV</a>
+        </p>
       </div>
       <figure class="portrait">
-        <!-- TODO: replace with assets/img/profile.jpg -->
-        <img src="assets/img/profile.svg" alt="Portrait placeholder" width="260" height="300" />
+        <!-- TODO: add assets/img/profile.jpg and change src -->
+        <img src="assets/img/profile.svg" alt="Portrait" width="220" height="260" />
       </figure>
-    </section>
-
-    <!-- ================= NEWS ================= -->
-    <section id="news">
-      <h2>News</h2>
-      <ul class="news">
-        <li><time>Dec 2026</time><span>Launched my personal website.</span></li>
-        <li><time>Sep 2026</time><span>Started my PhD at <em>Your University</em>.</span></li>
-        <li><time>May 2026</time><span>Paper accepted at <em>Conference Name</em>. 🎉</span></li>
-      </ul>
     </section>
 
     <!-- ================= EDUCATION ================= -->
     <section id="education">
       <h2>Education</h2>
-      <div class="timeline">
-        <article class="t-item">
-          <div class="t-when">2026 – present</div>
-          <div class="t-body">
-            <h3>Ph.D. in Your Field</h3>
-            <p class="meta">Your University · City, State</p>
-            <p>Advisor: Advisor Name. Focus: your focus area.</p>
-          </div>
-        </article>
-        <article class="t-item">
-          <div class="t-when">2022 – 2026</div>
-          <div class="t-body">
-            <h3>B.S. in Your Major</h3>
-            <p class="meta">Your University · City, State</p>
-            <p>GPA, honors, relevant coursework, thesis title, etc.</p>
-          </div>
-        </article>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>University of Wisconsin–Madison</h3>
+          <span class="when">Expected May 2028</span>
+        </div>
+        <p class="meta">B.S. in Mathematics, Economics &amp; Data Science · GPA 3.63/4.00 · Dean's List</p>
       </div>
     </section>
 
     <!-- ================= RESEARCH ================= -->
     <section id="research">
       <h2>Research</h2>
-      <p class="section-intro">A short paragraph on the big questions you care about and how you approach them.</p>
-      <div class="cards two">
-        <article class="card">
-          <p class="tag">Interest</p>
-          <h3>Research Theme One</h3>
-          <p>One or two sentences about this direction and why it matters.</p>
-        </article>
-        <article class="card">
-          <p class="tag">Interest</p>
-          <h3>Research Theme Two</h3>
-          <p>One or two sentences about this direction and why it matters.</p>
-        </article>
-        <article class="card">
-          <p class="tag">Experience</p>
-          <h3>Research Assistant · Lab Name</h3>
-          <p class="meta">2025 – present</p>
-          <p>What you worked on, methods used, and outcomes.</p>
-        </article>
-        <article class="card">
-          <p class="tag">Experience</p>
-          <h3>Research Intern · Organization</h3>
-          <p class="meta">Summer 2024</p>
-          <p>What you worked on, methods used, and outcomes.</p>
-        </article>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Sparse-View CT Reconstruction</h3>
+          <span class="when">Sep 2026 – present</span>
+        </div>
+        <p class="meta">Undergraduate Researcher, Computational Imaging Group ·
+          <a href="https://github.com/tirthpatel34/sparse-view-ct" target="_blank" rel="noopener">github.com/tirthpatel34/sparse-view-ct</a></p>
+        <p>
+          A CT scanner measures X-ray projections from hundreds of angles. Fewer angles means lower dose and faster
+          scans, but standard filtered backprojection falls apart quickly (about 6–7 dB lost per halving below 128 views).
+          I'm adapting SNaP, a one-step generative sampler (MeanFlow + NullFlow), to fill in the angles the scanner never measured.
+        </p>
+        <ul>
+          <li>From 16 of 256 angles, the model reaches <strong>34.8 dB PSNR</strong> vs. 31.2 dB for CGLS-50, the strongest classical baseline,
+            and wins on 99.4% of 512 held-out slices. At 16 views it matches CGLS-50 at 32 views: a 2× reduction in views at equal quality.</li>
+          <li>Wrote a custom PyTorch autograd Function with forward-mode (JVP) rules for the Radon transform, cutting training GPU memory
+            from ~49 GB to 17–24 GB with bit-identical gradients. Training runs on H100/H200 GPUs.</li>
+          <li>Now extending to limited-view CT (a missing block of angles), where a model-warm-started hybrid beats CGLS-50 on all 8 setups.</li>
+        </ul>
+        <table class="results">
+          <caption>16 of 256 views, 512 test slices from unseen patients</caption>
+          <thead><tr><th>Reconstruction</th><th>PSNR (dB)</th><th>SSIM</th></tr></thead>
+          <tbody>
+            <tr><td>FBP, 16 views</td><td>20.07</td><td>0.422</td></tr>
+            <tr><td>FBP, interpolated to 256</td><td>27.84</td><td>0.704</td></tr>
+            <tr><td>CGLS-50, 16 views</td><td>31.15</td><td>0.756</td></tr>
+            <tr class="hl"><td>Generative model → FBP</td><td>34.82</td><td>0.880</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Measuring Populist vs. Responsible Governance</h3>
+          <span class="when">May 2026 – May 2027</span>
+        </div>
+        <p class="meta">Principal Investigator, Sophomore Research Fellowship · Department of Economics, UW–Madison</p>
+        <ul>
+          <li>Designing a PCA-weighted governance index (rhetoric, policy, pressure) and a classifier to detect governance shifts in Turkey, France and India.</li>
+          <li>Built a semantic-search NLP pipeline (multilingual-e5-base, ChromaDB) and validated LLM-assisted coding of 177 passages against a
+            blind hand-coded subsample (92.9% agreement), which caught and corrected a systematic over-coding error.</li>
+          <li>Found that anti-elitist rhetoric disappears from Turkey's record after Aug 2022, nine months before the June 2023 interest-rate reversal.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Empirical Work on Digital Platforms</h3>
+          <span class="when">Feb 2025 – Dec 2025</span>
+        </div>
+        <p class="meta">Research Assistant · Wisconsin School of Business, UW–Madison</p>
+        <ul>
+          <li>Collected, wrangled and explored raw data in Python and R for empirical research on digital platforms.</li>
+        </ul>
       </div>
     </section>
 
     <!-- ================= PROJECTS ================= -->
     <section id="projects">
       <h2>Projects</h2>
-      <div class="cards three">
-        <article class="card project">
-          <h3>Project One</h3>
-          <p>Short description of the problem and what you built.</p>
-          <ul class="chips"><li>Python</li><li>PyTorch</li><li>NLP</li></ul>
-          <p class="card-links"><a href="#">Code</a><a href="#">Paper</a><a href="#">Demo</a></p>
+      <div class="projects">
+        <article class="project">
+          <div class="entry-head"><h3>LLM-as-Judge Evaluation Harness</h3><span class="when">Oct 2026</span></div>
+          <p class="meta">Model evaluation · Python, Claude API</p>
+          <p>Compared Claude Sonnet 5.5 and Haiku 4.5 on 20 BrowseComp-style web research tasks (three samples each), graded by
+            reference-anchored LLM judges. Used a task-clustered bootstrap with paired comparisons: Sonnet scored 58.3% vs. 10.0%
+            for Haiku (p = 0.0002). A pre-registered audit found 5 of 6 "unsolvable" tasks had bad gold labels, and two judges agreed
+            perfectly on exactly those tasks: judges can agree and still be wrong.</p>
         </article>
-        <article class="card project">
-          <h3>Project Two</h3>
-          <p>Short description of the problem and what you built.</p>
-          <ul class="chips"><li>R</li><li>Statistics</li></ul>
-          <p class="card-links"><a href="#">Code</a><a href="#">Report</a></p>
+
+        <article class="project">
+          <div class="entry-head"><h3>Synthetic Finance Task Generation Pipeline</h3><span class="when">Oct 2026</span></div>
+          <p class="meta">Synthetic data generation · Python, LLM APIs</p>
+          <p>Tripled a 20-task finance rubric dataset with 40 new tasks: an LLM pulls figures from company filings, and plain code computes
+            the financial model, gold answers, tolerances and dependencies. Audited the seed data and found contradictory gold answers,
+            a formula error, an empty rubric and missing source files. Caught a first version that leaked solution steps into the prompts
+            and regenerated every task without them.</p>
         </article>
-        <article class="card project">
-          <h3>Project Three</h3>
-          <p>Short description of the problem and what you built.</p>
-          <ul class="chips"><li>SQL</li><li>Streamlit</li></ul>
-          <p class="card-links"><a href="#">Code</a></p>
+
+        <article class="project">
+          <div class="entry-head"><h3>Edge Fit: Combine Data and Pass-Rusher Alignment</h3><span class="when">Fall 2026</span></div>
+          <p class="meta">NFL Big Data Bowl 2027 entry · R, XGBoost</p>
+          <p>Team project. Engineered "Arc Speed", a physics-based feature from 10 Hz NFL Combine tracking that measures how well a pass rusher
+            holds speed through a curve. Across ~25,000 pass-rush snaps from 98 rushers, a mixed-effects logistic regression finds each 1 SD of
+            Arc Speed is associated with ~20% higher odds of edge vs. inside pressure (OR 1.20, 95% CI 1.06–1.36). Checked across 243 model
+            specifications, a permutation test and player-grouped XGBoost; built an LP alignment optimizer.</p>
+        </article>
+
+        <article class="project">
+          <div class="entry-head"><h3>AI Library Chatbot</h3><span class="when">Sep – Dec 2025</span></div>
+          <p class="meta">UW–Madison Business School Library · RAG</p>
+          <p>Shipped a retrieval-augmented assistant on the library website that surfaces resources, including on-campus-only materials.</p>
+        </article>
+
+        <article class="project">
+          <div class="entry-head"><h3>AI Interviewer</h3><span class="when">2025</span></div>
+          <p class="meta">Mad Data Hackathon · 3rd place</p>
+          <p>An interview-prep tool with technical, behavioral and system-design modes.</p>
+        </article>
+
+        <article class="project">
+          <div class="entry-head"><h3>PDF Semantic Highlighter</h3></div>
+          <p class="meta">JavaScript · <a href="https://github.com/tirthpatel34/Pdf_highlighter_semantic_search" target="_blank" rel="noopener">code</a></p>
+          <p>Upload a PDF and type a keyword or sentence; the tool highlights the sentences in the PDF that are semantically related to it.</p>
+        </article>
+
+        <article class="project">
+          <div class="entry-head"><h3>TinyML Tomato Leaf Disease Detector</h3></div>
+          <p class="meta">Python, TensorFlow Lite · <a href="https://github.com/tirthpatel34/Tiny-Ml" target="_blank" rel="noopener">code</a></p>
+          <p>A small model that detects bacterial spot on tomato leaves and runs locally on low-power devices without internet.</p>
         </article>
       </div>
     </section>
 
-    <!-- ================= PUBLICATIONS ================= -->
-    <section id="publications">
-      <h2>Publications</h2>
-      <p class="section-intro small">* denotes equal contribution. Your name is shown in bold.</p>
-      <ol class="pubs">
-        <li class="pub">
-          <span class="venue">CONF '26</span>
-          <div>
-            <p class="pub-title">Title of Your Paper Goes Here</p>
-            <p class="authors"><strong>Your Name</strong>, Coauthor A, Coauthor B</p>
-            <p class="meta"><em>Proceedings of Conference Name</em>, 2026</p>
-            <p class="card-links"><a href="#">PDF</a><a href="#">Code</a><a href="#">BibTeX</a></p>
-          </div>
-        </li>
-        <li class="pub">
-          <span class="venue">arXiv</span>
-          <div>
-            <p class="pub-title">Another Paper or Preprint Title</p>
-            <p class="authors">Coauthor A*, <strong>Your Name</strong>*, Coauthor B</p>
-            <p class="meta"><em>arXiv preprint</em>, 2025</p>
-            <p class="card-links"><a href="#">PDF</a><a href="#">arXiv</a></p>
-          </div>
-        </li>
-      </ol>
+    <!-- ================= EXPERIENCE (CV) ================= -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Founding Engineer, Backend · <a href="https://cortexadev.com" target="_blank" rel="noopener">Cortexa</a></h3>
+          <span class="when">Feb 2026 – present</span>
+        </div>
+        <p class="meta">Madison, WI · YC S26 interview</p>
+        <ul>
+          <li>Build and maintain the AWS backend (PostgreSQL, Redis, Docker, CI/CD) for a memory observability platform for AI agents
+            (Python SDK <code>cortexos</code> on PyPI) that scores each memory write for hallucination risk in real time.</li>
+          <li>Redesigned the event storage layout, cutting storage by 40%+ while keeping scoring queries fast.</li>
+          <li>Joined early and helped shape the product; supported enterprise pilots with NVIDIA and American Family Insurance.</li>
+          <li>The company completed the YC S26 interview process and received term sheets from Telora and Afore Capital.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Machine Learning Intern · Aristomax Technologies</h3>
+          <span class="when">Jul – Aug 2025</span>
+        </div>
+        <ul>
+          <li>Deployed TinyML models to edge microcontrollers with TensorFlow Lite, profiling size and latency against device limits.</li>
+          <li>Built and tuned ML pipelines for demand forecasting and customer segmentation, and shipped full-stack prototypes that showed model outputs to stakeholders.</li>
+        </ul>
+      </div>
+
+      <h3 class="sub">Honors</h3>
+      <ul class="plain">
+        <li><span>Sophomore Research Fellowship, Department of Economics, UW–Madison</span><span class="when">2026</span></li>
+        <li><span>3rd place, Mad Data Hackathon</span><span class="when">2025</span></li>
+        <li><span>Dean's List, UW–Madison</span><span class="when"></span></li>
+      </ul>
+
+      <h3 class="sub">Skills</h3>
+      <dl class="skills">
+        <dt>Languages</dt><dd>Python, R, SQL, MATLAB</dd>
+        <dt>ML / Stats</dt><dd>PyTorch (torch.func, custom autograd), deepinv, TensorFlow / TF Lite, Keras, scikit-learn, XGBoost, lme4, NumPy, SciPy, Pandas, Matplotlib</dd>
+        <dt>AI tools</dt><dd>Claude Code, LLM APIs, RAG pipelines, sentence-transformers, ChromaDB, prompt design</dd>
+        <dt>Backend / Infra</dt><dd>PostgreSQL, Redis, AWS, Docker, CI/CD, Django, Flask, HTCondor, Apptainer, Git, Linux</dd>
+      </dl>
     </section>
 
-    <!-- ================= CONTACT ================= -->
-    <section id="contact" class="contact">
-      <h2>Get in touch</h2>
-      <p>I'm always happy to chat about research or collaborations. The best way to reach me is
-        <a href="mailto:you@example.edu">you@example.edu</a>.</p>
+    <!-- ================= COURSEWORK ================= -->
+    <section id="coursework">
+      <h2>Coursework</h2>
+      <ul class="courses">
+        <li>Matrix Methods in Machine Learning</li>
+        <li>Stochastic Processes</li>
+        <li>Probability</li>
+        <li>Linear Optimization</li>
+        <li>Real Analysis</li>
+        <li>Game Theory</li>
+      </ul>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Your Name · Last updated <span id="updated">Dec 2026</span></p>
+    <p>© <span id="year"></span> Your Name · <a href="mailto:you@example.edu">Email</a> · <a href="https://github.com/tirthpatel34" target="_blank" rel="noopener">GitHub</a></p>
   </footer>
 
   <!-- ================= THEME LAB (delete this block once you pick a look) ================= -->
   <aside class="theme-lab" aria-label="Theme options">
-    <button class="lab-toggle" aria-expanded="false" title="Try fonts & colors">Aa</button>
+    <button class="lab-toggle" aria-expanded="false" title="Try fonts and colors">Fonts</button>
     <div class="lab-panel" hidden>
-      <p class="lab-title">Theme lab</p>
-      <p class="lab-label">Font pairing</p>
+      <p class="lab-label">Font</p>
       <div class="lab-options" data-key="font">
-        <button data-value="classic">Classic</button>
-        <button data-value="modern">Modern</button>
-        <button data-value="editorial">Editorial</button>
-        <button data-value="technical">Technical</button>
-        <button data-value="grotesk">Grotesk</button>
+        <button data-value="source">Source Serif</button>
+        <button data-value="system">Helvetica</button>
+        <button data-value="lato">Lato</button>
+        <button data-value="crimson">Crimson</button>
+        <button data-value="ptserif">PT Serif</button>
       </div>
-      <p class="lab-label">Color palette</p>
+      <p class="lab-label">Blue</p>
       <div class="lab-options swatches" data-key="palette">
-        <button data-value="ink" title="Ink"><span style="--sw:#1f4e8c"></span>Ink</button>
-        <button data-value="crimson" title="Crimson"><span style="--sw:#b3172b"></span>Crimson</button>
-        <button data-value="forest" title="Forest"><span style="--sw:#2f6b4f"></span>Forest</button>
-        <button data-value="plum" title="Plum"><span style="--sw:#6a3d8f"></span>Plum</button>
-        <button data-value="sand" title="Sand"><span style="--sw:#b4642d"></span>Sand</button>
-        <button data-value="mono" title="Mono"><span style="--sw:#222"></span>Mono</button>
+        <button data-value="blue"><span style="--sw:#1a5fb4"></span>Classic</button>
+        <button data-value="navy"><span style="--sw:#1c3d6e"></span>Navy</button>
+        <button data-value="sky"><span style="--sw:#0b72c4"></span>Bright</button>
       </div>
-      <p class="lab-hint">Your choice is saved in this browser. When you've decided, set it on the <code>&lt;html&gt;</code> tag and delete this panel.</p>
     </div>
   </aside>
 

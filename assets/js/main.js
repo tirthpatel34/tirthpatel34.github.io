@@ -1,16 +1,12 @@
 (function () {
   const root = document.documentElement;
-  const KEY = "site-theme";
+  const KEY = "site-theme-v2";
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
   const save = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
   const state = load();
 
-  // Default to the OS dark/light preference if the visitor hasn't chosen
-  if (!state.mode && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    root.dataset.mode = "dark";
-  }
-
+  // Light (white) is the default; dark only when the visitor toggles it
   // ---- Dark mode toggle ----
   document.getElementById("mode-toggle").addEventListener("click", () => {
     const next = root.dataset.mode === "dark" ? "light" : "dark";
