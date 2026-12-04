@@ -57,17 +57,25 @@
     a.addEventListener("click", () => links.classList.remove("open"))
   );
 
-  // ---- Highlight current section in nav ----
+  // ---- Tabs: show one page at a time, driven by the URL hash ----
   const navLinks = [...links.querySelectorAll('a[href^="#"]')];
-  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) {
-        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-      }
+  const tabNames = navLinks.map((a) => a.getAttribute("href").slice(1));
+  const panels = [...document.querySelectorAll("[data-tab]")];
+  const showTab = (scroll) => {
+    let tab = location.hash.slice(1);
+    if (!tabNames.includes(tab)) tab = "about";
+    panels.forEach((p) => { p.hidden = p.dataset.tab !== tab; });
+    navLinks.forEach((a) => {
+      const on = a.getAttribute("href") === "#" + tab;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  sections.forEach((s) => obs.observe(s));
+    document.title = tab === "about" ? "Tirth Patel" : "Tirth Patel · " + tab[0].toUpperCase() + tab.slice(1);
+    if (scroll) window.scrollTo({ top: 0, behavior: "instant" });
+  };
+  window.addEventListener("hashchange", () => showTab(true));
+  showTab(false);
+  if (location.hash) window.scrollTo({ top: 0, behavior: "instant" });
 
   // ---- Footer year ----
   document.getElementById("year").textContent = new Date().getFullYear();

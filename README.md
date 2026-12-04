@@ -8,11 +8,10 @@ A plain HTML/CSS/JS academic site. There's no build step and no Jekyll, so it ru
 |---|---|
 | `index.html` | All the content: about, education, research, projects, experience, coursework |
 | `assets/css/style.css` | Styles, font pairings (`data-font`) and color palettes (`data-palette`) |
-| `assets/js/main.js` | Dark mode, theme lab, mobile menu, active nav link |
-| `assets/img/profile.svg` | Placeholder photo. Replace it with `profile.jpg` and update the `<img src>` |
+| `assets/js/main.js` | Tabs (one section per page, via the URL hash), dark mode, theme lab, mobile menu |
+| `assets/img/profile.jpg` | Profile photo |
 | `assets/cv.pdf` | Optional. Add a PDF CV here and link it if you want one |
 
-Search `index.html` for `Your Name`, `TODO` and `#"` to find every placeholder.
 
 ## Trying fonts and colors
 
