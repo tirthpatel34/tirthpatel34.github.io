@@ -48,15 +48,21 @@
         <p class="subtitle">Mathematics, Economics &amp; Data Science · University of Wisconsin–Madison</p>
         <p>
           I'm an undergraduate at UW–Madison studying mathematics, economics and data science.
-          My research is in <strong>computational imaging</strong>: with the Computational Imaging Group I work on
-          sparse-view CT, asking how few X-ray angles a scan needs (and which ones) so that patients get less radiation
-          and shorter scans without losing image quality.
         </p>
         <p>
-          I also lead a Sophomore Research Fellowship project in the Department of Economics, using NLP to measure
-          populist versus responsible governance, and I'm the founding backend engineer at
-          <a href="https://cortexadev.com" target="_blank" rel="noopener">Cortexa</a>, a memory observability platform for AI agents.
+          I'm interested in <strong>computational imaging</strong>, <strong>applied AI</strong>, <strong>game theory</strong>
+          and the mathematics of randomness, especially <strong>stochastic processes</strong>. I like problems where a
+          careful model meets messy real data, and where the result has to hold up when someone checks it.
         </p>
+        <p>
+          I'd welcome industry opportunities close to this work, including Summer 2027 internships in:
+        </p>
+        <ul class="roles">
+          <li><strong>Machine learning and applied AI:</strong> generative models, imaging, and LLM evaluation</li>
+          <li><strong>Data science:</strong> statistical modeling, experimentation, and NLP on real-world data</li>
+          <li><strong>Quantitative research:</strong> probability, stochastic modeling, and strategic decision-making</li>
+          <li><strong>ML infrastructure and backend engineering:</strong> data systems, GPU training, and cloud backends</li>
+        </ul>
         <p class="contact-line">
           <a href="mailto:you@example.edu">Email</a> ·
           <a href="https://github.com/tirthpatel34" target="_blank" rel="noopener">GitHub</a> ·
@@ -78,7 +84,7 @@
           <h3>University of Wisconsin–Madison</h3>
           <span class="when">Expected May 2028</span>
         </div>
-        <p class="meta">B.S. in Mathematics, Economics &amp; Data Science · Dean's List</p>
+        <p class="meta">B.S. in Mathematics, Economics &amp; Data Science</p>
       </div>
     </section>
 
@@ -94,16 +100,20 @@
         <p class="meta">Undergraduate Researcher, Computational Imaging Group ·
           <a href="https://github.com/tirthpatel34/sparse-view-ct" target="_blank" rel="noopener">github.com/tirthpatel34/sparse-view-ct</a></p>
         <p>
-          A CT scanner measures X-ray projections from hundreds of angles. Fewer angles means lower dose and faster
-          scans, but standard filtered backprojection falls apart quickly (about 6–7 dB lost per halving below 128 views).
-          I'm adapting SNaP, a one-step generative sampler (MeanFlow + NullFlow), to fill in the angles the scanner never measured.
+          How few X-ray angles does a CT scan need, and which ones, to cut radiation dose and scan time while keeping image quality?
+          Standard filtered backprojection (FBP) degrades quickly as views are removed. I'm adapting SNaP, a one-step generative
+          posterior sampler built on MeanFlow and NullFlow, to fill in the angles the scanner never measured. I run the project
+          end to end on LoDoPaB-CT chest scans with patient-disjoint train, validation and test splits, training on H100/H200 GPUs
+          on UW's HTCondor cluster.
         </p>
         <ul>
-          <li>From 16 of 256 angles, the model reaches <strong>34.8 dB PSNR</strong> vs. 31.2 dB for CGLS-50, the strongest classical baseline,
-            and wins on 99.4% of 512 held-out slices. At 16 views it matches CGLS-50 at 32 views: a 2× reduction in views at equal quality.</li>
-          <li>Wrote a custom PyTorch autograd Function with forward-mode (JVP) rules for the Radon transform, cutting training GPU memory
-            from ~49 GB to 17–24 GB with bit-identical gradients. Training runs on H100/H200 GPUs.</li>
-          <li>Now extending to limited-view CT (a missing block of angles), where a model-warm-started hybrid beats CGLS-50 on all 8 setups.</li>
+          <li>From 16 of 256 angles, the model reaches <strong>34.8 dB PSNR</strong> vs. 31.2 dB for CGLS-50, the strongest classical
+            baseline. Like-for-like it leads by 3.3 dB and is better on 99.4% of 512 held-out slices (LPIPS 0.12 vs. 0.33).</li>
+          <li>At 16 views it matches CGLS-50 at about 32 views (2× fewer) and FBP at about 70 views (4.4× fewer).</li>
+          <li>Wrote a custom PyTorch autograd Function with forward-mode (JVP) and backward rules for the Radon transform, verified by
+            finite differences and an adjoint test. It cut training GPU memory from ~49 GB to 17–24 GB with bit-identical gradients.</li>
+          <li>Extending to limited-view CT (a missing block of angles). The model alone trails CGLS-50 by 2–3 dB there, but a hybrid
+            that warm-starts CGLS-50 from the model beats it on all 8 configurations (+0.3 to +1.4 dB).</li>
         </ul>
         <table class="results">
           <caption>16 of 256 views, 512 test slices from unseen patients</caption>
@@ -119,15 +129,22 @@
 
       <div class="entry">
         <div class="entry-head">
-          <h3>Measuring Populist vs. Responsible Governance</h3>
+          <h3>Detecting Shifts Between Populist and Responsible Governance</h3>
           <span class="when">May 2026 – May 2027</span>
         </div>
         <p class="meta">Principal Investigator, Sophomore Research Fellowship · Department of Economics, UW–Madison</p>
+        <p>
+          Three episodes: Turkey's central bank rate cuts (2021–23), France's pension reform (2022–23) and India's demonetization (2016–17).
+        </p>
         <ul>
-          <li>Designing a PCA-weighted governance index (rhetoric, policy, pressure) and a classifier to detect governance shifts in Turkey, France and India.</li>
-          <li>Built a semantic-search NLP pipeline (multilingual-e5-base, ChromaDB) and validated LLM-assisted coding of 177 passages against a
-            blind hand-coded subsample (92.9% agreement), which caught and corrected a systematic over-coding error.</li>
-          <li>Found that anti-elitist rhetoric disappears from Turkey's record after Aug 2022, nine months before the June 2023 interest-rate reversal.</li>
+          <li>Designing a governance index from three PCA-weighted sub-indices (rhetoric, policy and process, economic and political
+            pressure), plus a sustained-run classifier that labels periods as Populist, Responsible or Mixed.</li>
+          <li>Built a Python pipeline with semantic search (multilingual-e5-base, ChromaDB) over a 63-document corpus, and a
+            browser-based tool for hand-coding protest events. Data from FRED, ACLED, MetroPOLL, Pew/CSDS and government sources.</li>
+          <li>Validated LLM-assisted coding of 177 Turkey passages against a 40-passage blind hand-coded subsample (92.9% agreement).
+            The blind check caught a systematic over-coding error, which I corrected across the corpus.</li>
+          <li>Finding so far: anti-elitist and anti-institutional rhetoric disappears from Turkey's record after Aug 2022, about nine
+            months before the June 2023 rate reversal. Policy coding and the France and India rhetoric coding are in progress.</li>
         </ul>
       </div>
 
@@ -148,54 +165,53 @@
       <h2>Projects</h2>
       <div class="projects">
         <article class="project">
+          <div class="entry-head"><h3>Edge Fit: Combine Movement Data and Pass-Rusher Alignment</h3><span class="when">Fall 2026</span></div>
+          <p class="meta">Team project · NFL Big Data Bowl 2027 entry · R (lme4), XGBoost</p>
+          <p>Can NFL Scouting Combine tracking data be linked to how players perform in games? We engineered "Arc Speed", a
+            physics-based feature from 10 Hz Combine tracking that measures how well a pass rusher holds speed through a game-sized curve.</p>
+          <ul>
+            <li>Across ~25,000 pass-rush snaps from 98 rushers, a mixed-effects logistic regression finds each 1 SD of Arc Speed is
+              associated with ~20% higher odds of edge vs. inside pressure (OR 1.20, 95% CI 1.06–1.36), mainly on passing downs.</li>
+            <li>Checked with a within-player fixed-effects model, a permutation test, a 243-variant specification curve, FDR control
+              with odd/even replication, and player-grouped XGBoost.</li>
+            <li>Built a linear-programming alignment optimizer for each team-season.</li>
+          </ul>
+        </article>
+
+        <article class="project">
           <div class="entry-head"><h3>LLM-as-Judge Evaluation Harness</h3><span class="when">Oct 2026</span></div>
           <p class="meta">Model evaluation · Python, Claude API</p>
-          <p>Compared Claude Sonnet 5.5 and Haiku 4.5 on 20 BrowseComp-style web research tasks (three samples each), graded by
-            reference-anchored LLM judges. Used a task-clustered bootstrap with paired comparisons: Sonnet scored 58.3% vs. 10.0%
-            for Haiku (p = 0.0002). A pre-registered audit found 5 of 6 "unsolvable" tasks had bad gold labels, and two judges agreed
-            perfectly on exactly those tasks: judges can agree and still be wrong.</p>
+          <ul>
+            <li>Compared Claude Sonnet 5.5 and Haiku 4.5 on 20 BrowseComp-style web research tasks (three samples each), graded by
+              reference-anchored LLM judges.</li>
+            <li>Used a task-clustered bootstrap with paired comparisons for error bars: Sonnet scored 58.3% vs. 10.0% for Haiku (p = 0.0002).</li>
+            <li>A pre-registered audit found 5 of the 6 unsolvable tasks had bad gold labels, and two judges agreed perfectly on exactly
+              those tasks, showing that judges can agree and still be wrong.</li>
+          </ul>
         </article>
 
         <article class="project">
           <div class="entry-head"><h3>Synthetic Finance Task Generation Pipeline</h3><span class="when">Oct 2026</span></div>
           <p class="meta">Synthetic data generation · Python, LLM APIs</p>
-          <p>Tripled a 20-task finance rubric dataset with 40 new tasks: an LLM pulls figures from company filings, and plain code computes
-            the financial model, gold answers, tolerances and dependencies. Audited the seed data and found contradictory gold answers,
-            a formula error, an empty rubric and missing source files. Caught a first version that leaked solution steps into the prompts
-            and regenerated every task without them.</p>
-        </article>
-
-        <article class="project">
-          <div class="entry-head"><h3>Edge Fit: Combine Data and Pass-Rusher Alignment</h3><span class="when">Fall 2026</span></div>
-          <p class="meta">NFL Big Data Bowl 2027 entry · R, XGBoost</p>
-          <p>Team project. Engineered "Arc Speed", a physics-based feature from 10 Hz NFL Combine tracking that measures how well a pass rusher
-            holds speed through a curve. Across ~25,000 pass-rush snaps from 98 rushers, a mixed-effects logistic regression finds each 1 SD of
-            Arc Speed is associated with ~20% higher odds of edge vs. inside pressure (OR 1.20, 95% CI 1.06–1.36). Checked across 243 model
-            specifications, a permutation test and player-grouped XGBoost; built an LP alignment optimizer.</p>
+          <ul>
+            <li>Tripled a 20-task finance rubric dataset with 40 new tasks. An LLM pulls figures from company filings, and plain code
+              computes the financial model, gold answers, tolerances and dependencies.</li>
+            <li>Audited the seed data and found contradictory gold answers, a formula error, an empty rubric and missing source files.</li>
+            <li>Caught a first version that leaked solution steps into the prompts and regenerated every task without them.</li>
+          </ul>
         </article>
 
         <article class="project">
           <div class="entry-head"><h3>AI Library Chatbot</h3><span class="when">Sep – Dec 2025</span></div>
           <p class="meta">UW–Madison Business School Library · RAG</p>
-          <p>Shipped a retrieval-augmented assistant on the library website that surfaces resources, including on-campus-only materials.</p>
+          <p>Shipped a retrieval-augmented assistant on the library website that answers natural-language questions and surfaces
+            resources, including on-campus-only materials.</p>
         </article>
 
         <article class="project">
           <div class="entry-head"><h3>AI Interviewer</h3><span class="when">2025</span></div>
           <p class="meta">Mad Data Hackathon · 3rd place</p>
           <p>An interview-prep tool with technical, behavioral and system-design modes.</p>
-        </article>
-
-        <article class="project">
-          <div class="entry-head"><h3>PDF Semantic Highlighter</h3></div>
-          <p class="meta">JavaScript · <a href="https://github.com/tirthpatel34/Pdf_highlighter_semantic_search" target="_blank" rel="noopener">code</a></p>
-          <p>Upload a PDF and type a keyword or sentence; the tool highlights the sentences in the PDF that are semantically related to it.</p>
-        </article>
-
-        <article class="project">
-          <div class="entry-head"><h3>TinyML Tomato Leaf Disease Detector</h3></div>
-          <p class="meta">Python, TensorFlow Lite · <a href="https://github.com/tirthpatel34/Tiny-Ml" target="_blank" rel="noopener">code</a></p>
-          <p>A small model that detects bacterial spot on tomato leaves and runs locally on low-power devices without internet.</p>
         </article>
       </div>
     </section>
@@ -213,8 +229,9 @@
         <ul>
           <li>Build and maintain the AWS backend (PostgreSQL, Redis, Docker, CI/CD) for a memory observability platform for AI agents
             (Python SDK <code>cortexos</code> on PyPI) that scores each memory write for hallucination risk in real time.</li>
-          <li>Redesigned the event storage layout, cutting storage by 40%+ while keeping scoring queries fast.</li>
-          <li>Joined early and helped shape the product; supported enterprise pilots with NVIDIA and American Family Insurance.</li>
+          <li>Redesigned the event storage layout, cutting storage by 40%+ while keeping scoring queries fast across thousands of
+            memory writes per session.</li>
+          <li>Joined early and helped shape the product idea; supported enterprise pilots with NVIDIA and American Family Insurance.</li>
           <li>The company completed the YC S26 interview process and received term sheets from Telora and Afore Capital.</li>
         </ul>
       </div>
@@ -225,16 +242,17 @@
           <span class="when">Jul – Aug 2025</span>
         </div>
         <ul>
-          <li>Deployed TinyML models to edge microcontrollers with TensorFlow Lite, profiling size and latency against device limits.</li>
-          <li>Built and tuned ML pipelines for demand forecasting and customer segmentation, and shipped full-stack prototypes that showed model outputs to stakeholders.</li>
+          <li>Deployed TinyML models to edge microcontrollers with TensorFlow Lite, profiling model size and latency against on-device limits.</li>
+          <li>Built and tuned ML pipelines for demand forecasting and customer segmentation, and shipped full-stack prototypes that
+            visualized model outputs for stakeholders.</li>
         </ul>
       </div>
 
-      <h3 class="sub">Honors</h3>
+      <h3 class="sub">Honors and activities</h3>
       <ul class="plain">
         <li><span>Sophomore Research Fellowship, Department of Economics, UW–Madison</span><span class="when">2026</span></li>
         <li><span>3rd place, Mad Data Hackathon</span><span class="when">2025</span></li>
-        <li><span>Dean's List, UW–Madison</span><span class="when"></span></li>
+        <li><span>Member: Investment Banking Club, Sports Analytics Club, Data Science Club</span><span class="when"></span></li>
       </ul>
 
       <h3 class="sub">Skills</h3>
@@ -253,9 +271,11 @@
         <li>Matrix Methods in Machine Learning</li>
         <li>Stochastic Processes</li>
         <li>Probability</li>
+        <li>Linear Algebra</li>
         <li>Linear Optimization</li>
         <li>Real Analysis</li>
         <li>Game Theory</li>
+        <li>Numerical Analysis (Spring 2027)</li>
       </ul>
     </section>
   </main>
