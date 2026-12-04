@@ -90,6 +90,7 @@ section > h2 {
 .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 2px; }
 .entry h3, .project h3 { font-size: 1.12rem; }
 h3.sub { font-size: 1.08rem; margin: 32px 0 10px; }
+h3.group { font-size: 1.2rem; margin: 40px 0 18px; color: var(--muted); }
 
 /* ---------- Results table ---------- */
 .results { border-collapse: collapse; margin: 14px 0 4px; font-size: .92rem; width: 100%; max-width: 520px; }
