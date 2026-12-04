@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="ink" data-font="classic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- TODO: replace with your name -->
+  <title>Your Name · Personal Website</title>
+  <meta name="description" content="Personal academic website: education, research, projects and publications." />
+
+  <!-- Fonts used by the theme switcher (you can delete the ones you don't pick later) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    // Apply saved theme before paint so there is no flash
+    try {
+      const s = JSON.parse(localStorage.getItem("site-theme") || "{}");
+      const r = document.documentElement;
+      if (s.palette) r.dataset.palette = s.palette;
+      if (s.font) r.dataset.font = s.font;
+      if (s.mode) r.dataset.mode = s.mode;
+      else if (matchMedia("(prefers-color-scheme: dark)").matches) r.dataset.mode = "dark";
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">Your Name</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="links">
+        <a href="#about">about</a>
+        <a href="#education">education</a>
+        <a href="#research">research</a>
+        <a href="#projects">projects</a>
+        <a href="#publications">publications</a>
+        <a href="assets/cv.pdf" target="_blank" rel="noopener">cv</a>
+        <button class="icon-btn" id="mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">PhD Student · Your Department · Your University</p>
+        <h1>Your Name</h1>
+        <p class="lead">
+          <!-- TODO: 2–4 sentences about you -->
+          I'm a researcher working on <strong>your research area</strong>. My interests lie at the
+          intersection of <em>topic one</em>, <em>topic two</em>, and <em>topic three</em>.
+          Currently I'm advised by <a href="#">Advisor Name</a> at <a href="#">Your Lab</a>.
+        </p>
+        <p>
+          Before this, I studied <em>your previous degree</em> at <em>previous school</em>.
+          Outside research I enjoy hobby one, hobby two, and hobby three.
+        </p>
+        <div class="socials">
+          <a href="mailto:you@example.edu" aria-label="Email">Email</a>
+          <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://scholar.google.com/" target="_blank" rel="noopener">Scholar</a>
+          <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="assets/cv.pdf" target="_blank" rel="noopener">CV</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <!-- TODO: replace with assets/img/profile.jpg -->
+        <img src="assets/img/profile.svg" alt="Portrait placeholder" width="260" height="300" />
+      </figure>
+    </section>
+
+    <!-- ================= NEWS ================= -->
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><time>Dec 2026</time><span>Launched my personal website.</span></li>
+        <li><time>Sep 2026</time><span>Started my PhD at <em>Your University</em>.</span></li>
+        <li><time>May 2026</time><span>Paper accepted at <em>Conference Name</em>. 🎉</span></li>
+      </ul>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="timeline">
+        <article class="t-item">
+          <div class="t-when">2026 – present</div>
+          <div class="t-body">
+            <h3>Ph.D. in Your Field</h3>
+            <p class="meta">Your University · City, State</p>
+            <p>Advisor: Advisor Name. Focus: your focus area.</p>
+          </div>
+        </article>
+        <article class="t-item">
+          <div class="t-when">2022 – 2026</div>
+          <div class="t-body">
+            <h3>B.S. in Your Major</h3>
+            <p class="meta">Your University · City, State</p>
+            <p>GPA, honors, relevant coursework, thesis title, etc.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= RESEARCH ================= -->
+    <section id="research">
+      <h2>Research</h2>
+      <p class="section-intro">A short paragraph on the big questions you care about and how you approach them.</p>
+      <div class="cards two">
+        <article class="card">
+          <p class="tag">Interest</p>
+          <h3>Research Theme One</h3>
+          <p>One or two sentences about this direction and why it matters.</p>
+        </article>
+        <article class="card">
+          <p class="tag">Interest</p>
+          <h3>Research Theme Two</h3>
+          <p>One or two sentences about this direction and why it matters.</p>
+        </article>
+        <article class="card">
+          <p class="tag">Experience</p>
+          <h3>Research Assistant · Lab Name</h3>
+          <p class="meta">2025 – present</p>
+          <p>What you worked on, methods used, and outcomes.</p>
+        </article>
+        <article class="card">
+          <p class="tag">Experience</p>
+          <h3>Research Intern · Organization</h3>
+          <p class="meta">Summer 2024</p>
+          <p>What you worked on, methods used, and outcomes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="cards three">
+        <article class="card project">
+          <h3>Project One</h3>
+          <p>Short description of the problem and what you built.</p>
+          <ul class="chips"><li>Python</li><li>PyTorch</li><li>NLP</li></ul>
+          <p class="card-links"><a href="#">Code</a><a href="#">Paper</a><a href="#">Demo</a></p>
+        </article>
+        <article class="card project">
+          <h3>Project Two</h3>
+          <p>Short description of the problem and what you built.</p>
+          <ul class="chips"><li>R</li><li>Statistics</li></ul>
+          <p class="card-links"><a href="#">Code</a><a href="#">Report</a></p>
+        </article>
+        <article class="card project">
+          <h3>Project Three</h3>
+          <p>Short description of the problem and what you built.</p>
+          <ul class="chips"><li>SQL</li><li>Streamlit</li></ul>
+          <p class="card-links"><a href="#">Code</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS ================= -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <p class="section-intro small">* denotes equal contribution. Your name is shown in bold.</p>
+      <ol class="pubs">
+        <li class="pub">
+          <span class="venue">CONF '26</span>
+          <div>
+            <p class="pub-title">Title of Your Paper Goes Here</p>
+            <p class="authors"><strong>Your Name</strong>, Coauthor A, Coauthor B</p>
+            <p class="meta"><em>Proceedings of Conference Name</em>, 2026</p>
+            <p class="card-links"><a href="#">PDF</a><a href="#">Code</a><a href="#">BibTeX</a></p>
+          </div>
+        </li>
+        <li class="pub">
+          <span class="venue">arXiv</span>
+          <div>
+            <p class="pub-title">Another Paper or Preprint Title</p>
+            <p class="authors">Coauthor A*, <strong>Your Name</strong>*, Coauthor B</p>
+            <p class="meta"><em>arXiv preprint</em>, 2025</p>
+            <p class="card-links"><a href="#">PDF</a><a href="#">arXiv</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="contact">
+      <h2>Get in touch</h2>
+      <p>I'm always happy to chat about research or collaborations. The best way to reach me is
+        <a href="mailto:you@example.edu">you@example.edu</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Your Name · Last updated <span id="updated">Dec 2026</span></p>
+  </footer>
+
+  <!-- ================= THEME LAB (delete this block once you pick a look) ================= -->
+  <aside class="theme-lab" aria-label="Theme options">
+    <button class="lab-toggle" aria-expanded="false" title="Try fonts & colors">Aa</button>
+    <div class="lab-panel" hidden>
+      <p class="lab-title">Theme lab</p>
+      <p class="lab-label">Font pairing</p>
+      <div class="lab-options" data-key="font">
+        <button data-value="classic">Classic</button>
+        <button data-value="modern">Modern</button>
+        <button data-value="editorial">Editorial</button>
+        <button data-value="technical">Technical</button>
+        <button data-value="grotesk">Grotesk</button>
+      </div>
+      <p class="lab-label">Color palette</p>
+      <div class="lab-options swatches" data-key="palette">
+        <button data-value="ink" title="Ink"><span style="--sw:#1f4e8c"></span>Ink</button>
+        <button data-value="crimson" title="Crimson"><span style="--sw:#b3172b"></span>Crimson</button>
+        <button data-value="forest" title="Forest"><span style="--sw:#2f6b4f"></span>Forest</button>
+        <button data-value="plum" title="Plum"><span style="--sw:#6a3d8f"></span>Plum</button>
+        <button data-value="sand" title="Sand"><span style="--sw:#b4642d"></span>Sand</button>
+        <button data-value="mono" title="Mono"><span style="--sw:#222"></span>Mono</button>
+      </div>
+      <p class="lab-hint">Your choice is saved in this browser. When you've decided, set it on the <code>&lt;html&gt;</code> tag and delete this panel.</p>
+    </div>
+  </aside>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
